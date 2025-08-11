@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test HTML Page</title>
+    <style>
+        /* 基础样式测试 */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .test-section h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+        }
+        .success {
+            color: #27ae60;
+        }
+        .error {
+            color: #e74c3c;
+        }
+        button {
+            padding: 8px 16px;
+            margin: 5px;
+            cursor: pointer;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        input, textarea, select {
+            margin: 8px 0;
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .output-area {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>HTML Test Page</h1>
+        <p>This page is for testing common HTML elements, CSS styles, and JavaScript interactions.</p>
+    </header>
+
+    <!-- 文本元素测试 -->
+    <section class="test-section">
+        <h2>1. Text Elements Test</h2>
+        <p>This is a <strong>bold text</strong> and this is an <em>italic text</em>.</p>
+        <p>Here's a <a href="https://example.com" target="_blank">link</a> (should open in new tab).</p>
+        <ul>
+            <li>Unordered list item 1</li>
+            <li>Unordered list item 2</li>
+        </ul>
+        <ol>
+            <li>Ordered list item 1</li>
+            <li>Ordered list item 2</li>
+        </ol>
+    </section>
+
+    <!-- 表单测试 -->
+    <section class="test-section">
+        <h2>2. Form Elements Test</h2>
+        <form id="testForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name">
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter email">
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="3" placeholder="Enter message"></textarea>
+
+            <label>Gender:</label>
+            <div>
+                <input type="radio" id="male" name="gender" value="male">
+                <label for="male">Male</label>
+                <input type="radio" id="female" name="gender" value="female">
+                <label for="female">Female</label>
+            </div>
+
+            <label for="interest">Interest:</label>
+            <select id="interest" name="interest">
+                <option value="">Select an option</option>
+                <option value="tech">Technology</option>
+                <option value="art">Art</option>
+                <option value="sports">Sports</option>
+            </select>
+
+            <button type="submit">Submit Form</button>
+            <button type="reset">Reset Form</button>
+        </form>
+        <div class="output-area" id="formOutput"></div>
+    </section>
+
+    <!-- JavaScript交互测试 -->
+    <section class="test-section">
+        <h2>3. JavaScript Interaction Test</h2>
+        <button onclick="changeText()">Click to Change Text</button>
+        <button onclick="showAlert()">Click to Show Alert</button>
+        <button onclick="toggleVisibility()">Toggle Paragraph</button>
+        
+        <p id="dynamicText">This text will be changed when you click the first button.</p>
+        <p id="toggleText" style="display: none;">This paragraph is hidden by default. Click "Toggle Paragraph" to show/hide it.</p>
+        <div class="output-area" id="jsOutput"></div>
+    </section>
+
+    <!-- 图像测试 -->
+    <section class="test-section">
+        <h2>4. Image Test</h2>
+        <p>Test image (should display a placeholder if image fails to load):</p>
+        <img src="https://picsum.photos/400/200" alt="Test Image" width="400" height="200" onerror="this.src='https://via.placeholder.com/400x200?text=Image+Failed'">
+    </section>
+
+    <script>
+        // 表单提交处理
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // 阻止默认提交
+            const formData = new FormData(this);
+            let output = '<strong>Form Data:</strong><br>';
+            formData.forEach((value, key) => {
+                output += `${key}: ${value}<br>`;
+            });
+            document.getElementById('formOutput').innerHTML = output;
+        });
+
+        // JavaScript函数测试
+        function changeText() {
+            const textElement = document.getElementById('dynamicText');
+            textElement.textContent = 'Text changed successfully!';
+            textElement.className = 'success';
+            document.getElementById('jsOutput').textContent = 'Text updated at: ' + new Date().toLocaleTimeString();
+        }
+
+        function showAlert() {
+            alert('This is a test alert!');
+            document.getElementById('jsOutput').textContent = 'Alert shown at: ' + new Date().toLocaleTimeString();
+        }
+
+        function toggleVisibility() {
+            const element = document.getElementById('toggleText');
+            element.style.display = element.style.display === 'none' ? 'block' : 'none';
+            const status = element.style.display === 'block' ? 'shown' : 'hidden';
+            document.getElementById('jsOutput').textContent = `Paragraph ${status} at: ` + new Date().toLocaleTimeString();
+        }
+
+        // 页面加载完成提示
+        window.onload = function() {
+            console.log('Test page loaded successfully');
+            document.getElementById('jsOutput').textContent = 'Page loaded at: ' + new Date().toLocaleTimeString();
+        };
+    </script>
+</body>
+</html>
